@@ -18,6 +18,19 @@ Project setup, commands and conventions are in README.md. Run `pnpm check` befor
   disable or work around it, and do not change GitHub branch rules. If it blocks something
   you think is needed, stop and ask the owner.
 
+## Brief and implementation prompts
+
+Read these in `docs/` before building a feature:
+
+- Website brief (brand, palette, sitemap, features): `docs/website-brief.md`
+- Phase 1, foundation and design system: `docs/prompt-1-foundation-design-system.md`
+- Phase 2, landing and information pages: `docs/prompt-2-landing-information-pages.md`
+- Phase 3, product page and cart: `docs/prompt-3-product-page-cart.md`
+- Phase 4, sign-in, checkout and payment: `docs/prompt-4-auth-checkout-bog-payment.md`
+
+Prompts 3 and 4 were written before the backend decisions. Ask the owner for the current
+decisions before building sign-in, cart, delivery or payment from them.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
