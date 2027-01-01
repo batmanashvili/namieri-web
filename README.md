@@ -154,7 +154,7 @@ Facts that come with copy, like size labels, packaging and ingredient names, liv
 
 `content/product.ts` is the single source of truth:
 
-- `sizes[]`: 150 g (4.50 ₾, single cup) and 500 g (13 ₾, resealable tub) are available. The
+- `sizes[]`: 150 g (4.50 ₾, single cup) and 500 g (12.50 ₾, resealable tub) are available. The
   third entry is `coming_soon`, with no price and a placeholder label and image. To launch it,
   set `status: "available"`, `weightGrams`, `fallbackPriceGel` and the image.
 - Helpers: `proteinPerPack()` (weight × 0.12), `servings()` (weight / 150) and
