@@ -200,6 +200,40 @@
     "text": "Please try again. If it keeps happening, call us on {phone}."
   },
   "Home": {
+    "story": {
+      "next": "Continue",
+      "now": "Now in Tbilisi",
+      "day": {
+        "dawn": "The city is still asleep.",
+        "dawnText": "Namieri Greek yogurt is already on its way.",
+        "morning": "At six in the morning we go to fetch the milk.",
+        "morningText": "Every day, even in the rain.",
+        "noon": "The day changes. Namieri doesn't.",
+        "evening": "In the evening, one spoon isn't enough.",
+        "night": "Eleven at night. The last spoon is yours."
+      },
+      "label": {
+        "back": "Read the back first.",
+        "backText": "Turn the cup or scroll down.",
+        "ingredients": "Milk and live cultures. That's all.",
+        "grams": "g",
+        "protein": "protein",
+        "fat": "fat",
+        "kcal": "kcal",
+        "per100": "Per 100 grams, exactly as the label says.",
+        "front": "And now the front.",
+        "frontText": "Greek yogurt, 500 grams",
+        "alt": "The label of the 500 g Namieri tub"
+      },
+      "spoon": {
+        "draw": "Draw with the spoon.",
+        "mouse": "Move the mouse anywhere.",
+        "touch": "Use your finger, anywhere.",
+        "trace": "The spoon passes, its trace stays.",
+        "rest": "The rest is in the cup.",
+        "alt": "The Namieri tub from above, with its lid on"
+      }
+    },
     "hero": {
       "eyebrow": "Greek yogurt · Made in Tbilisi",
       "title": "Greek yogurt, the way it should be",

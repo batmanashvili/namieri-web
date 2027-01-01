@@ -69,7 +69,8 @@ test.describe("home page", () => {
       // "reviews" is hidden while content/testimonials.ts is empty.
       expect(ids).toEqual([
         "hero",
-        "ingredients",
+        "label",
+        "spoon",
         "numbers",
         "process",
         "why",
@@ -162,8 +163,8 @@ test.describe("mobile sticky CTA", () => {
     await page.goto("/ka");
     const bar = page.getByRole("complementary", { name: "სწრაფი შეკვეთა" });
     await expect(bar).toHaveAttribute("inert", "");
-    await page.locator("#ingredients").scrollIntoViewIfNeeded();
-    await page.evaluate(() => window.scrollBy({ top: 600, behavior: "instant" }));
+    await page.locator("#numbers").scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy({ top: 1200, behavior: "instant" }));
     await expect(bar).not.toHaveAttribute("inert", "");
     await expect(bar).toContainText("4,50 ₾-დან");
     await expect(bar.getByRole("link", { name: "შეუკვეთე ახლა" })).toHaveAttribute(
@@ -198,17 +199,16 @@ test.describe("layout at 360, 768, 1280 and 1920 px", () => {
 test.describe("reduced motion on the landing page", () => {
   test.use({ reducedMotion: "reduce" });
 
-  test("the pinned scene is a static illustration and counters show final values", async ({
-    page,
-  }) => {
+  test("the story is still and counters show final values", async ({ page }) => {
     await page.goto("/en");
     await scrollThrough(page);
-    const scene = page.locator("#ingredients");
-    expect(
-      await scene.locator("[data-pinned]").evaluate((el) => el.getBoundingClientRect().height),
-    ).toBeLessThan(await page.evaluate(() => window.innerHeight * 1.5));
-    await expect(scene.getByRole("heading", { level: 2 })).toHaveCSS("opacity", "1");
-    await expect(scene.getByText("Live cultures").last()).toBeVisible();
+    for (const id of ["hero", "label", "spoon"]) {
+      const scene = page.locator(`#${id}`);
+      expect(await scene.evaluate((el) => el.getBoundingClientRect().height)).toBeLessThan(
+        await page.evaluate(() => window.innerHeight * 1.5),
+      );
+      await expect(scene.getByRole("link", { name: "Order now" })).toBeVisible();
+    }
     // The visible counter (not the width-reserving or screen-reader copies) holds the final value.
     const counters = await page
       .locator('#numbers [class*="inline-grid"] > span:nth-child(2)')

@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/i18n/routing";
  * swap the SVG files for the designer's and keep the aspect ratios below in sync.
  */
 const logos: Record<Locale, { src: string; width: number; height: number }> = {
-  ka: { src: "/brand/logo-ka.svg", width: 433, height: 111 },
+  ka: { src: "/brand/logo-ka.png", width: 376, height: 145 },
   en: { src: "/brand/logo-en.svg", width: 327, height: 72 },
 };
 

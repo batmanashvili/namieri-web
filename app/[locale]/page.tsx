@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Hero } from "@/components/home/Hero";
 import { HomeAnnouncement } from "@/components/home/HomeAnnouncement";
 import { HomeBuy } from "@/components/home/HomeBuy";
 import { HomeFaq } from "@/components/home/HomeFaq";
 import { HomeStickyCta } from "@/components/home/HomeStickyCta";
-import { Ingredients } from "@/components/home/Ingredients";
 import { Kitchen } from "@/components/home/Kitchen";
 import { Moments } from "@/components/home/Moments";
 import { Numbers } from "@/components/home/Numbers";
 import { Process } from "@/components/home/Process";
 import { Quality } from "@/components/home/Quality";
 import { Sizes } from "@/components/home/Sizes";
+import { Story } from "@/components/home/story/Story";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Why } from "@/components/home/Why";
 import { SiteShell } from "@/components/sections/SiteShell";
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return pageMetadata({ locale, path: "/", description: t("description") });
 }
 
-/** The landing page: 14 sections, from the announcement bar to the footer (Prompt 2). */
+/** The landing page: the scroll story, then the sections from Prompt 2. */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await initLocale(params);
   return (
@@ -36,8 +35,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       stickyCta={<HomeStickyCta locale={locale} />}
     >
       <JsonLd data={organizationJsonLd(locale)} />
-      <Hero />
-      <Ingredients />
+      <Story />
       <Numbers />
       <Process locale={locale} />
       <Why />

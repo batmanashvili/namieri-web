@@ -70,7 +70,7 @@ export const sizes: readonly ProductSize[] = [
     weightGrams: 500,
     label: { ka: "500 გ", en: "500 g" },
     packaging: { ka: "ხელახლა დახურვადი ქილა", en: "Resealable tub" },
-    fallbackPriceGel: 13,
+    fallbackPriceGel: 12.5,
     image: {
       src: "/images/products/tub-500.svg",
       width: 480,

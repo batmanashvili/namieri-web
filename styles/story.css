@@ -1,0 +1,414 @@
+/* The scroll story on the landing page (components/home/story/). */
+.story {
+  --story-navy: #0f1530;
+  --story-cream: #fff7e4;
+  --story-metal: linear-gradient(
+    #fff3c8,
+    #f7d480 30%,
+    #d69e42 52%,
+    #ecbe62 62%,
+    #ffe8a8 82%,
+    #ce963c
+  );
+  position: relative;
+  background: var(--story-navy);
+  color: var(--story-cream);
+  font-family: var(--nf-noto-sans-georgian), var(--type-body);
+}
+/* Slides up beneath the transparent site header. */
+#hero.story {
+  margin-top: calc(-1 * var(--header-height));
+}
+.story [data-part="track"] {
+  position: relative;
+}
+.story [data-part="stage"] {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* The site header stays clear over the story; dark on the yogurt. */
+html[data-story] header > [data-surface] {
+  border-color: transparent;
+  background: transparent;
+}
+html[data-story="cream"] header > [data-surface] {
+  --fg: var(--story-ink, #0f1530);
+  --fg-muted: #0f1530cc;
+  --accent-fill: #0f1530;
+  --hairline: #0f153040;
+  --focus: #0f1530;
+}
+html[data-story="cream"] header > [data-surface] a > img {
+  filter: brightness(0);
+}
+
+/* Text */
+.story-say {
+  position: absolute;
+  z-index: 10;
+  max-width: min(35rem, 88vw);
+  opacity: 0;
+  pointer-events: none;
+}
+.story-say[data-first] {
+  opacity: 1;
+}
+.story-say[data-dark] {
+  color: var(--story-navy);
+}
+.story-say[data-off] a {
+  visibility: hidden;
+}
+.story-say:not([data-off]) a {
+  pointer-events: auto;
+}
+.story-title {
+  font-size: clamp(1.94rem, 4.1vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+}
+.story-say p {
+  margin-top: 0.875rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  opacity: 0.85;
+}
+.story-side,
+.story-top,
+.story-bottom {
+  left: max(5vw, 1.125rem);
+}
+.story-side {
+  top: 8.25rem;
+}
+.story-top {
+  top: calc(4.9rem + 3svh);
+}
+.story-bottom {
+  bottom: 5.25rem;
+}
+.story-center {
+  top: 4.7rem;
+  left: 50%;
+  width: 88vw;
+  max-width: none;
+  translate: -50%;
+  text-align: center;
+}
+@media (min-width: 47.5rem) {
+  .story-side {
+    top: calc(4.9rem + 4svh);
+  }
+}
+@media (min-width: 53.8rem) {
+  .story-side {
+    max-width: 38vw;
+  }
+  .story-top,
+  .story-bottom {
+    max-width: 42vw;
+  }
+}
+
+/* Gold with a slow glint */
+.story-gold {
+  background:
+    linear-gradient(100deg, transparent 42%, #fff8 50%, transparent 58%) -60% 0 / 260% 100%
+      no-repeat,
+    var(--story-metal);
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  animation: story-glint 7s ease-in-out infinite;
+}
+@keyframes story-glint {
+  0%,
+  55% {
+    background-position:
+      130% 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      -60% 0,
+      0 0;
+  }
+}
+.story-price {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: clamp(2.5rem, 5.2vw, 4.9rem);
+  line-height: 1.2;
+}
+.story a.story-order {
+  margin-top: 1.375rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(#ffe8a8, #ecbe62 55%, #d9a64c);
+  color: var(--story-navy);
+  font-family: inherit;
+  font-weight: 700;
+  box-shadow: 0 8px 30px #ecbe6233;
+  transition:
+    filter 0.25s,
+    translate 0.25s;
+}
+.story a.story-order:hover {
+  filter: brightness(1.08);
+  translate: 0 -1px;
+}
+.story-numbers,
+.story-prices {
+  display: flex;
+}
+.story-numbers {
+  gap: clamp(1.125rem, 4vw, 3.5rem);
+}
+.story-numbers b {
+  display: block;
+  font-size: clamp(2.4rem, 5.6vw, 4.75rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.story-numbers b i {
+  margin-left: 0.2em;
+  font-size: 0.42em;
+  font-style: normal;
+  font-weight: 500;
+}
+.story-prices {
+  justify-content: center;
+  gap: 2.2em;
+  margin-top: 1em;
+}
+.story-prices b {
+  display: block;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.25;
+}
+.story-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .story-mouse {
+    display: none;
+  }
+  .story-touch {
+    display: inline;
+  }
+}
+
+/* Quiet buttons at the bottom */
+.story [data-part="next"],
+.story [data-part="now"] {
+  position: absolute;
+  z-index: 21;
+  bottom: 1.125rem;
+  min-height: 2.75rem;
+  padding: 0.75rem;
+  color: #fff7e4c7;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.story [data-part="next"] {
+  left: 50%;
+  translate: -50%;
+}
+.story [data-part="now"] {
+  right: max(5vw, 1.125rem);
+}
+.story [data-part="next"]:hover,
+.story [data-part="now"]:hover {
+  color: var(--story-cream);
+}
+#spoon.story [data-part="next"] {
+  color: var(--story-navy);
+}
+@media (max-width: 47.5rem) {
+  .story [data-part="now"] {
+    right: 50%;
+    bottom: 4.5rem;
+    translate: 50%;
+  }
+}
+
+/* 1. A day of light */
+.story [data-part="day"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.story [data-part="clock"] {
+  position: absolute;
+  z-index: 10;
+  top: 4.5rem;
+  left: max(5vw, 1.125rem);
+  font-size: clamp(2.4rem, 5.4vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 47.5rem) {
+  .story [data-part="clock"] {
+    right: max(5vw, 1.125rem);
+    left: auto;
+  }
+}
+#hero.story [data-part="track"]::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 6;
+  height: 24svh;
+  background: linear-gradient(transparent, var(--story-navy));
+  content: "";
+  pointer-events: none;
+}
+
+/* 2. The label */
+#label.story [data-part="stage"] {
+  background: radial-gradient(120% 110% at 50% 50%, var(--story-navy) 30%, #080b1a);
+}
+.story [data-part="turn"],
+.story [data-part="cup"] {
+  position: absolute;
+  left: 50%;
+}
+.story [data-part="turn"] {
+  top: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.story [data-part="turn"] > * {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+.story [data-part="turn-canvas"],
+.story [data-part="back"] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: brightness(1.06) sepia(0.1) drop-shadow(0 0 22px #ffce7045);
+}
+.story [data-part="dim"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.story-glow {
+  inset: -34% -42%;
+  background: radial-gradient(closest-side, #c98f3ce6, #8a5f2c99 36%, #3a2b3040 68%, transparent);
+}
+.story-floor {
+  inset: 70% -8% 6%;
+  background: radial-gradient(closest-side, #a87730aa, transparent);
+}
+.story-shadow {
+  inset: 72% 3% 13%;
+  background: radial-gradient(closest-side, #05060eea 40%, transparent);
+}
+.story-contact {
+  inset: 77.2% 14% 18.2%;
+  background: radial-gradient(closest-side, #020207 55%, transparent);
+}
+
+/* 3. The spoon */
+.story-halo {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: min(68rem, 190vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, #9a6a2ae0, #6b4a2680 40%, #2c223226 70%, transparent);
+}
+.story [data-part="cup"] {
+  top: 59%;
+}
+.story [data-part="cup"] > * {
+  position: absolute;
+  max-width: none;
+}
+.story [data-part="yogurt"] {
+  top: 7.4%;
+  left: 7.4%;
+  width: 85.2%;
+  height: 85.2%;
+  border-radius: 50%;
+  background: #fbf3e6;
+  cursor: none;
+  touch-action: pan-y; /* sideways strokes draw, up and down still scrolls the page */
+}
+.story [data-part="rim"],
+.story [data-part="lid"] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.story [data-part="lid"] {
+  opacity: 0;
+}
+.story [data-part="spoon"] {
+  width: 66%;
+  height: auto;
+  opacity: 0;
+  filter: sepia(0.8) saturate(1.55) hue-rotate(-9deg) brightness(1.14)
+    drop-shadow(-6px 8px 7px #2a1c0a66);
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+/* Drifting gold lights */
+.story-sparks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.story-sparks i {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffd682;
+  opacity: 0;
+  animation: story-rise linear infinite;
+}
+@keyframes story-rise {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  45% {
+    opacity: 0.2;
+  }
+  65% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, -34vh);
+  }
+}
+
+/* Reduced motion: one still screen per scene, showing its main text. */
+@media (prefers-reduced-motion: reduce) {
+  .story [data-part="track"] {
+    height: 100svh !important;
+  }
+  .story-say[data-final] {
+    opacity: 1;
+  }
+  .story [data-part="next"],
+  .story [data-part="now"] {
+    display: none;
+  }
+}
