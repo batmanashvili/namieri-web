@@ -32,9 +32,14 @@ export function StickyMobileCTA({
     const target = afterElementId ? document.getElementById(afterElementId) : null;
     if (!target) return;
     // Visible once the element is entirely above the viewport (not while it is still below).
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry) setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
-    });
+    // The root reaches far below the screen, so a jump from above the element to below it
+    // (an anchor link) still counts as a change.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry) setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+      },
+      { rootMargin: "0px 0px 1000000px 0px" },
+    );
     observer.observe(target);
     return () => observer.disconnect();
   }, [afterElementId]);
