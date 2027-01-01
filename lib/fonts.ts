@@ -55,6 +55,17 @@ export const cormorantGaramond = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
+/** The scroll story on the landing page uses the same face as Namieri's videos. */
+export const storyFont = localFont({
+  src: "../styles/fonts/noto-sans-georgian-var.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  preload: false,
+  variable: "--nf-noto-sans-georgian",
+  adjustFontFallback: "Arial",
+});
+
 export const fontVariables = [firago, firagoMedium, notoSerifGeorgian, cormorantGaramond]
   .map((font) => font.variable)
   .join(" ");
