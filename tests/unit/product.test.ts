@@ -15,7 +15,7 @@ describe("content/product", () => {
   it("seeds 150 g and 500 g as available and one coming-soon size without a price", () => {
     expect(availableSizes.map((s) => [s.weightGrams, s.fallbackPriceGel])).toEqual([
       [150, 4.5],
-      [500, 13],
+      [500, 12.5],
     ]);
     const comingSoon = sizes.filter((s) => !isAvailable(s));
     expect(comingSoon).toHaveLength(1);
@@ -34,7 +34,7 @@ describe("content/product", () => {
 
   it("derives price per 100 g", () => {
     expect(pricePer100g(bySize(150))).toBe(3);
-    expect(pricePer100g(bySize(500))).toBe(2.6);
+    expect(pricePer100g(bySize(500))).toBe(2.5);
   });
 
   it("scales nutrition to a 150 g serving", () => {
